@@ -25,6 +25,10 @@ sistema cerrado (sin ADB), así que todo entra por red/APIs web.
 - Ajustes en pestañas (Integraciones, Reproducción, Búsqueda, Inicio y biblioteca, TV, Apariencia, General, Sistema):
   filas asignadas por id/grupo en settings.js; lo no mapeado cae en Sistema.
 - Publicar: `python tools/bundle.py` (app/dist) + `python tizen-app/build.py` (wgt) + commit + tag + push.
+- **Servicio auto-actualizable (v3.8.1, wgt 1.2.0):** `tizen-app/service.js` es un cargador fijo; el servicio real
+  (`service.js` raíz) lo descarga de jsDelivr@última etiqueta (o la fijada), lo cambia en caliente conservando el
+  PIN (`global.__faroSvc`) y lo cachea en tmp. El `.wgt` lleva el actual como `service-core.js` de respaldo.
+  Solo hay que reinstalar el `.wgt` si cambian el cargador, `tizen-app/index.html` o `config.xml`.
 - El push con `.github/workflows/android.yml` exige que `gh` tenga el scope `workflow`.
 
 ## Estado v2.3 (histórico)

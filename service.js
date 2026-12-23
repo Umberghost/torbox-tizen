@@ -20,10 +20,14 @@ var path = require("path");
 
 var PORT = 8095;
 var MAX_REDIRECTS = 5;
-var VERSION = "3.0.0";
+/* En la app instalada lo carga tizen-app/service.js (cargador): global.__faroSvc trae la etiqueta y el PIN,
+ * que se conserva si el cargador cambia de versión en caliente. */
+var FARO = (typeof global !== "undefined" && global.__faroSvc) || {};
+var VERSION = String(FARO.tag || "3.8.1").replace(/^v/, "");
 
 /* ---------------- Estado de ajustes remotos ---------------- */
-var pin = String(Math.floor(1000 + Math.random() * 9000));
+var pin = FARO.pin || String(Math.floor(1000 + Math.random() * 9000));
+FARO.pin = pin;
 var pending = null;          // { settings:{...}, at }
 var snapshot = {};           // ajustes no secretos que la TV publica para mostrarlos en la web
 var lastPoll = 0;            // última vez que la app de la TV preguntó
